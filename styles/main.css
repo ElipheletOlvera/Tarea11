@@ -1,0 +1,130 @@
+/* Configuración Base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 100%; /* Unidad relativa para escalado  */
+    margin: 0;
+    line-height: 1.5;
+    background-color: #f0f2f5;
+}
+
+/* Header Estilo CRM [cite: 91] */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 1rem 5%;
+    display: flex; /* Uso de display [cite: 86] */
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Contenedor Principal con Flexbox [cite: 86] */
+#box {
+    display: flex;
+    flex-wrap: wrap; /* Para que sea responsivo [cite: 82] */
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 20px;
+    padding: 0 2%;
+}
+
+/* Columna Izquierda (Perfil y Navegación) [cite: 94] */
+#railLeft {
+    flex: 1 1 250px;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Contenido Central (Factura) [cite: 96] */
+#middle {
+    flex: 2 1 500px;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+/* Columna Derecha (Estadísticas) [cite: 122] */
+aside {
+    flex: 1 1 200px;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+/* Uso de Flotantes (Requisito de la tarea) [cite: 86, 113, 121] */
+.blockIcon, .boxBook, .chNumber {
+    float: left; /* Posicionamiento flotante [cite: 86] */
+    margin-right: 15px;
+    margin-bottom: 5px;
+}
+
+#recentMessageList li, #chList li, #sellList li {
+    clear: both; /* Limpia los flotantes para que no se encimen */
+    list-style: none;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* Estilo de la Tabla [cite: 132, 133, 134, 135] */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background-color: #f8f9fa;
+    padding: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Botón con Display Block [cite: 144, 145] */
+.SendButton {
+    display: block; /* [cite: 145] */
+    background-color: #27ae60;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Responsividad: Ajuste para pantallas móviles [cite: 153] */
+@media (max-width: 768px) {
+    #box {
+        flex-direction: column;
+    }
+    
+    #railLeft, #middle, aside {
+        flex: 1 1 100%;
+    }
+}
